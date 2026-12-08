@@ -252,8 +252,8 @@ html:not(.is-ready) .reveal{opacity:1!important;transform:none!important}
 .spon-card__gallery--multi .spon-card__photo{flex:0 0 90%}
 .spon-card__photo{display:block;width:100%;height:170px;object-fit:cover;border-bottom:2.5px solid var(--ink)}
 .spon-card__photo--ph{background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--mustard) 50%,transparent),transparent 55%),radial-gradient(circle at 75% 65%,color-mix(in srgb,var(--teal) 45%,transparent),transparent 55%),var(--bg2)}
-.spon-card__logo{position:absolute;left:1.1rem;bottom:-22px;height:54px;min-width:54px;max-width:180px;padding:.3rem .55rem;border-radius:12px;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:1.5rem;color:var(--teal);overflow:hidden}
-.spon-card__logo img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.spon-card__logo{position:absolute;left:1.1rem;bottom:-22px;min-width:60px;max-width:200px;padding:.5rem .7rem;border-radius:12px;background:var(--paper);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:1.5rem;color:var(--teal);overflow:hidden}
+.spon-card__logo img{display:block;width:auto;height:auto;max-width:170px;max-height:48px;object-fit:contain}
 .spon-card__body{padding:2rem 1.3rem 1.3rem;display:grid;gap:.5rem;flex:1}
 .spon-card h3{font-family:var(--serif);font-size:1.4rem}
 .spon-card__desc{font-size:.9rem;color:color-mix(in srgb,var(--ink) 80%,transparent);line-height:1.45}
@@ -406,3 +406,56 @@ html:not(.is-ready) .reveal{opacity:1!important;transform:none!important}
   .q .corner,.q tbody th.name{min-width:104px}
   .section__title{font-size:clamp(1.7rem,7vw,2.2rem)}
 }
+
+/* --- Etsy link + patrocinadores anteriores (v20261207) --- */
+.spon-link--etsy:hover{background:#f56400;color:#fff;border-color:#f56400}
+.old-spon-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6rem 1rem;max-width:640px;margin-inline:auto}
+.old-spon{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+@media(max-width:560px){.old-spon-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:340px}}
+.old-spon__logo{width:66px;height:66px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center;overflow:hidden;padding:5px;font-family:var(--serif);font-weight:600;font-size:1.4rem;color:var(--teal);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.old-spon__logo img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.old-spon__logo--fill{padding:0}
+.old-spon__logo--fill img{object-fit:cover;border-radius:0}
+.old-spon:hover .old-spon__logo{transform:translateY(-3px);box-shadow:4px 5px 0 var(--ink)}
+.old-spon__name{font-family:var(--mono);font-size:.68rem;letter-spacing:.02em;color:var(--mute);line-height:1.2}
+@media(max-width:480px){.old-spon{width:78px}.old-spon__logo{width:56px;height:56px}}
+
+/* --- Ranking de Concursantes --- */
+.rank-sublead{font-family:var(--mono);font-size:.74rem;color:var(--mute);margin:.2rem 0 .7rem}
+.rank-count{font-family:var(--mono);font-size:.78rem;color:var(--mute);margin-left:.2rem}
+.rank-count b{color:var(--ink)}
+.rank thead th{font-size:.6rem;letter-spacing:.05em;padding:.55rem .5rem;cursor:default;white-space:nowrap;text-transform:uppercase}
+.rank th.rk,.rank td.rk{min-width:40px;font-family:var(--mono);color:var(--mute);font-size:.72rem}
+.rank th.nm{position:sticky;left:0;z-index:3;background:var(--bg2);text-align:left;padding-left:.9rem;min-width:150px;font-size:.58rem;letter-spacing:.07em}
+.rank tbody th.nm{position:sticky;left:0;z-index:2;background:var(--paper);text-align:left;padding:.4rem .9rem;font-weight:600;min-width:150px;border-bottom:1px solid #e8e0cc;cursor:pointer;white-space:nowrap;font-size:.86rem}
+.rank tbody th.nm:hover{color:var(--teal)}
+.rank tbody td{border-bottom:1px solid #e8e0cc;height:36px;font-family:var(--mono);font-size:.82rem;padding:0 .7rem;min-width:66px}
+.rank tbody tr:nth-child(even) th.nm,.rank tbody tr:nth-child(even) td{background:#faf4e6}
+.rank tbody tr.is-hit th.nm,.rank tbody tr.is-hit td{background:color-mix(in srgb,var(--mustard) 35%,var(--paper))!important}
+.rank tbody tr.is-dim{display:none}
+.rank thead th.is-sorted{background:var(--teal);color:#fff}
+.rank tbody td.is-sorted{color:var(--teal);font-weight:700}
+.rank td.star-cell{color:var(--mustard);font-weight:700}
+.rank td.star-cell.is-sorted{color:var(--mustard)}
+.rank td.medals{min-width:124px;white-space:nowrap;font-family:var(--sans)}
+.rank td.medals .md{margin:0 .18rem;font-size:.82rem}
+.rank .dash{color:var(--mute)}
+
+/* --- Comodines en la ficha --- */
+.como-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.3rem 0 .5rem}
+.como{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;border:2px solid var(--ink);border-radius:12px;padding:.6rem .35rem;background:var(--paper)}
+.como__ic{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#fff;flex:0 0 auto}
+.como--do .como__ic{background:var(--teal)}
+.como--pista .como__ic{background:var(--coral)}
+.como--avance .como__ic{background:var(--mustard);color:var(--ink)}
+.como__n{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1;margin-top:.1rem}
+.como__lbl{font-weight:600;font-size:.72rem;line-height:1.12}
+.como__max{font-family:var(--mono);font-size:.58rem;color:var(--mute);letter-spacing:.02em}
+.rank-legend{font-family:var(--mono);font-size:.68rem;color:var(--mute);line-height:1.6;margin:.1rem 0 1rem}
+.rank-legend b{color:var(--ink);font-weight:700}
+
+/* --- Tarjetas de modo (Personajes / Películas) --- */
+.rule--per{border-color:var(--mustard);box-shadow:5px 6px 0 color-mix(in srgb,var(--mustard) 45%,var(--paper))}
+.rule--pel{border-color:var(--blue);box-shadow:5px 6px 0 color-mix(in srgb,var(--blue) 30%,var(--paper))}
+.rule--per:hover{box-shadow:7px 9px 0 var(--mustard)}
+.rule--pel:hover{box-shadow:7px 9px 0 var(--blue)}
