@@ -125,13 +125,13 @@ html:not(.is-ready) .reveal{opacity:1!important;transform:none!important}
 .section--band .section__lead{color:color-mix(in srgb,var(--bg) 78%,transparent)}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden}
 .stat{background:var(--bg);padding:1.5rem 1rem;text-align:center}
 .stat__num{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,3.4rem);line-height:1}
 .stat:nth-child(1) .stat__num{color:var(--coral)}.stat:nth-child(2) .stat__num{color:var(--teal)}
 .stat:nth-child(3) .stat__num{color:var(--blue)}.stat:nth-child(4) .stat__num{color:var(--purple)}
 .stat__label{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:.5rem}
-@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:720px){.stats{grid-template-columns:repeat(3,1fr)}}
 
 /* steps / cards */
 .cards{display:grid;gap:1.1rem;grid-template-columns:1fr}
