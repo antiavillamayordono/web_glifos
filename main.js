@@ -319,23 +319,22 @@
   }
   function initConcursantes(){
     var host=$("[data-concursantes]");if(!host)return;
-    var mount=$("[data-rank-mount]"),ctrls=$("[data-rank-sorts]"),search=$("[data-rank-search]"),count=$("[data-rank-count]");
+    var mount=$("[data-rank-mount]"),search=$("[data-rank-search]"),count=$("[data-rank-count]");
     var profiles=allProfiles();
     if(count)count.innerHTML='<b>'+profiles.length+'</b> '+plu(profiles.length,"js.player","js.players");
     var state={key:"aciertos"};
-    var SORTS=[["medallero","rk.medallero"],["aciertos","rk.aciertos"],["contests","rk.cConcursos"],["media","rk.media"],["estrellas","rk.estrellas"],["top5","rk.top5"],["top10","rk.top10"]];
-    function renderSorts(){ctrls.innerHTML=SORTS.map(function(s){return '<button class="chip-btn'+(s[0]===state.key?" is-active":"")+'" data-k="'+s[0]+'">'+t(s[1])+'</button>';}).join("");}
     function col(k){return state.key===k?' class="is-sorted"':'';}
+    function th(k,label){var on=state.key===k;return '<th class="th-sort'+(on?" is-sorted":"")+'" data-sort="'+k+'" title="'+t("conc.sortTip")+'">'+label+'<span class="th-caret">'+(on?"▾":"")+'</span></th>';}
     function render(){
       var arr=sortProfiles(profiles,state.key);
       var head='<thead><tr><th class="rk">#</th><th class="nm">'+t("concurso.participant")+'</th>'+
-        '<th'+col("medallero")+'>'+t("rk.cMedallas")+'</th>'+
-        '<th'+col("aciertos")+'>'+t("rk.cAciertos")+'</th>'+
-        '<th'+col("contests")+'>'+t("rk.cConcursos")+'</th>'+
-        '<th'+col("media")+'>'+t("rk.cMedia")+'</th>'+
-        '<th'+col("estrellas")+'>⭐</th>'+
-        '<th'+col("top5")+'>'+t("rk.top5")+'</th>'+
-        '<th'+col("top10")+'>'+t("rk.top10")+'</th></tr></thead>';
+        th("medallero",t("rk.cMedallas"))+
+        th("aciertos",t("rk.cAciertos"))+
+        th("contests",t("rk.cConcursos"))+
+        th("media",t("rk.cMedia"))+
+        th("estrellas","⭐")+
+        th("top5",t("rk.top5"))+
+        th("top10",t("rk.top10"))+'</tr></thead>';
       var body='<tbody>';
       arr.forEach(function(a,i){
         body+='<tr data-user="'+esc(norm(a.user))+'"><td class="rk">'+(i+1)+'</td>'+
@@ -354,9 +353,9 @@
       applyFilter();
     }
     function applyFilter(){var q=norm(search?search.value:"");$$(".rank tbody tr",mount).forEach(function(r){var u=r.getAttribute("data-user")||"";r.classList.toggle("is-hit",!!(q&&u.indexOf(q)!==-1));r.classList.toggle("is-dim",q?u.indexOf(q)===-1:false);});}
-    ctrls.addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;state.key=b.getAttribute("data-k");renderSorts();render();});
+    mount.addEventListener("click",function(e){var h=e.target.closest("[data-sort]");if(!h)return;state.key=h.getAttribute("data-sort");render();});
     if(search)search.addEventListener("input",applyFilter);
-    renderSorts();render();
+    render();
   }
 
   function boot(){if(window.__I18N__){safe(function(){window.__I18N__.apply();},"i18n");safe(function(){window.__I18N__.init();},"i18nInit");}safe(initPetro,"petro");safe(initYear,"year");safe(initNav,"nav");safe(initSplash,"splash");safe(initReveals,"reveals");safe(initModals,"modals");safe(initTiebreak,"tiebreak");safe(initHome,"home");safe(initConcurso,"concurso");safe(initHistorico,"historico");safe(initConcursantes,"concursantes");safe(initRandom,"random");safe(initSponsors,"sponsors");safe(initOldSponsors,"oldsponsors");safe(initCounts,"counts");document.documentElement.classList.add("is-ready");}

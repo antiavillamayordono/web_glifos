@@ -434,6 +434,10 @@ html:not(.is-ready) .reveal{opacity:1!important;transform:none!important}
 .rank tbody tr.is-hit th.nm,.rank tbody tr.is-hit td{background:color-mix(in srgb,var(--mustard) 35%,var(--paper))!important}
 .rank tbody tr.is-dim{display:none}
 .rank thead th.is-sorted{background:var(--teal);color:#fff}
+.rank thead th.th-sort{cursor:pointer;transition:background .15s,color .15s}
+.rank thead th.th-sort:hover{background:var(--ink);color:#fff}
+.rank thead th.th-sort.is-sorted:hover{background:var(--teal)}
+.th-caret{display:inline-block;min-width:.7em;margin-left:.1em}
 .rank tbody td.is-sorted{color:var(--teal);font-weight:700}
 .rank td.star-cell{color:var(--mustard);font-weight:700}
 .rank td.star-cell.is-sorted{color:var(--mustard)}
