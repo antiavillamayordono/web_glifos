@@ -222,14 +222,14 @@
   function currentEdition(){var ac=CFG.activeContest;if(ac){var e=editionOf(ac.year,ac.category);if(e)return {e:e,active:true};return {active:true,pending:ac};}var s=editionsNewestFirst();return s.length?{e:s[0],active:false}:null;}
   function acTitle(ac){return SLBLf(seasonOf(ac.category))+" "+ac.year+" · "+CATL(ac.category);}
   function initConcurso(){var mountC=$("[data-clasificacion]");if(!mountC)return;var cur=currentEdition();if(!cur){var tt=$("[data-concurso-title]");if(tt)tt.textContent="Aún no hay concursos";return;}
-    if(cur.pending){var ac=cur.pending,sea=seasonOf(ac.category);
-      var eyp=$("[data-concurso-eyebrow]");if(eyp)eyp.textContent=t("js.contestLive")+acTitle(ac);
-      var stp=$("[data-concurso-state]");if(stp){stp.textContent=t("js.stateLive");stp.className="tag "+(sea==="verano"?"tag--verano":"tag--navidad");}
+    if(cur.pending){var ac=cur.pending,sea=seasonOf(ac.category),soon=(ac.started===false);
+      var eyp=$("[data-concurso-eyebrow]");if(eyp)eyp.textContent=(soon?t("js.contestSoon"):t("js.contestLive"))+acTitle(ac);
+      var stp=$("[data-concurso-state]");if(stp){stp.textContent=soon?t("js.stateSoon"):t("js.stateLive");stp.className="tag "+(sea==="verano"?"tag--verano":"tag--navidad");}
       var podp=$("[data-podium]");if(podp)podp.innerHTML="";
-      var metap=$("[data-concurso-meta]");if(metap)metap.innerHTML="";
+      var metap=$("[data-concurso-meta]");if(metap)metap.innerHTML='<span><b>0</b> '+t("js.players")+'</span>';
       var bt=$(".board-tools");if(bt)bt.style.display="none";
       var lg=$(".legend");if(lg)lg.style.display="none";
-      mountC.innerHTML='<p class="note">'+t("concurso.pending")+'</p>';return;}
+      mountC.innerHTML='<p class="note">'+t(soon?"concurso.notStarted":"concurso.pending")+'</p>';return;}
     var e=cur.e;var ey=$("[data-concurso-eyebrow]");if(ey)ey.textContent=(cur.active?t("js.contestLive"):t("js.contestLast"))+editionTitle(e);var st=$("[data-concurso-state]");if(st){st.textContent=cur.active?t("js.stateLive"):t("js.stateEnded");st.className="tag "+(cur.active?"tag--verano":"tag--navidad");}var pod=$("[data-podium]");if(pod)renderPodium(e,pod);renderClasificacion(e,mountC);var meta=$("[data-concurso-meta]");if(meta)meta.innerHTML='<span><b>'+e.glyphs.length+'</b> '+plu(e.glyphs.length,"js.glyph","js.glyphs")+'</span><span><b>'+e.players+'</b> '+plu(e.players,"js.player","js.players")+'</span>';var search=$("[data-board-search]");if(search)search.addEventListener("input",function(){var q=norm(search.value);$$(".q tbody tr",mountC).forEach(function(r){var u=r.getAttribute("data-user")||"";var hit=q&&u.indexOf(q)!==-1;r.classList.toggle("is-hit",!!hit);r.classList.toggle("is-dim",q?u.indexOf(q)===-1:false);});});}
 
   /* ---------- PAGE: Histórico ---------- */
