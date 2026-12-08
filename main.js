@@ -78,8 +78,9 @@
   /* Todos los concursantes conocidos: de todas las ediciones + los que solo tienen comodines. */
   function allProfiles(){
     var names={};
+    // solo quienes han concursado al menos una vez (aparecen en histórico);
+    // los usuarios que solo tienen comodín no cuentan en la clasificación
     DATA.forEach(function(e){e.participants.forEach(function(p){var k=norm(p.user);if(!names[k])names[k]=p.user;});});
-    COMO.forEach(function(c){var k=norm(c.user);if(!names[k])names[k]=c.user;});
     return Object.keys(names).map(function(k){return profileOf(names[k]);});
   }
 
@@ -307,6 +308,7 @@
   function sortProfiles(arr,key){
     var cmp={
       aciertos:function(a,b){return b.hits-a.hits||b.stars-a.stars||b.contests-a.contests;},
+      contests:function(a,b){return b.contests-a.contests||b.hits-a.hits;},
       media:function(a,b){return b.media-a.media||b.hits-a.hits;},
       estrellas:function(a,b){return b.stars-a.stars||b.hits-a.hits;},
       top5:function(a,b){return b.top5-a.top5||b.hits-a.hits;},
@@ -321,28 +323,28 @@
     var profiles=allProfiles();
     if(count)count.innerHTML='<b>'+profiles.length+'</b> '+plu(profiles.length,"js.player","js.players");
     var state={key:"aciertos"};
-    var SORTS=[["aciertos","rk.aciertos"],["media","rk.media"],["medallero","rk.medallero"],["top5","rk.top5"],["top10","rk.top10"],["estrellas","rk.estrellas"]];
+    var SORTS=[["medallero","rk.medallero"],["aciertos","rk.aciertos"],["contests","rk.cConcursos"],["media","rk.media"],["estrellas","rk.estrellas"],["top5","rk.top5"],["top10","rk.top10"]];
     function renderSorts(){ctrls.innerHTML=SORTS.map(function(s){return '<button class="chip-btn'+(s[0]===state.key?" is-active":"")+'" data-k="'+s[0]+'">'+t(s[1])+'</button>';}).join("");}
     function col(k){return state.key===k?' class="is-sorted"':'';}
     function render(){
       var arr=sortProfiles(profiles,state.key);
       var head='<thead><tr><th class="rk">#</th><th class="nm">'+t("concurso.participant")+'</th>'+
-        '<th'+col("contests")+'>'+t("rk.cConcursos")+'</th>'+
+        '<th'+col("medallero")+'>'+t("rk.cMedallas")+'</th>'+
         '<th'+col("aciertos")+'>'+t("rk.cAciertos")+'</th>'+
+        '<th'+col("contests")+'>'+t("rk.cConcursos")+'</th>'+
         '<th'+col("media")+'>'+t("rk.cMedia")+'</th>'+
         '<th'+col("estrellas")+'>⭐</th>'+
-        '<th'+col("medallero")+'>'+t("rk.cMedallas")+'</th>'+
         '<th'+col("top5")+'>'+t("rk.top5")+'</th>'+
         '<th'+col("top10")+'>'+t("rk.top10")+'</th></tr></thead>';
       var body='<tbody>';
       arr.forEach(function(a,i){
         body+='<tr data-user="'+esc(norm(a.user))+'"><td class="rk">'+(i+1)+'</td>'+
           '<th class="nm" data-open-user="'+esc(a.user)+'">'+esc(a.user)+'</th>'+
-          '<td'+col("contests")+'>'+a.contests+'</td>'+
+          '<td'+col("medallero")+' class="medals'+(state.key==="medallero"?" is-sorted":"")+'">'+medalStr(a)+'</td>'+
           '<td'+col("aciertos")+'>'+a.hits+'</td>'+
+          '<td'+col("contests")+'>'+a.contests+'</td>'+
           '<td'+col("media")+'>'+(a.contests?a.media.toFixed(1):"–")+'</td>'+
           '<td'+col("estrellas")+' class="star-cell'+(state.key==="estrellas"?" is-sorted":"")+'">'+(a.stars?a.stars+"★":"–")+'</td>'+
-          '<td'+col("medallero")+' class="medals'+(state.key==="medallero"?" is-sorted":"")+'">'+medalStr(a)+'</td>'+
           '<td'+col("top5")+'>'+(a.top5?a.top5:'<span class="dash">–</span>')+'</td>'+
           '<td'+col("top10")+'>'+(a.top10?a.top10:'<span class="dash">–</span>')+'</td></tr>';
       });
