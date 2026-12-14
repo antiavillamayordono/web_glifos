@@ -454,7 +454,7 @@ html:not(.is-ready) .reveal{opacity:1!important;transform:none!important}
 .como--avance .como__ic{background:var(--mustard);color:var(--ink)}
 .como__n{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1;margin-top:.1rem}
 .como__lbl{font-weight:600;font-size:.72rem;line-height:1.12}
-.como__max{font-family:var(--mono);font-size:.58rem;color:var(--mute);letter-spacing:.02em}
+.como__max{font-family:var(--mono);font-size:.58rem;color:var(--mute);letter-spacing:.02em;margin-top:auto}
 .rank-legend{font-family:var(--mono);font-size:.68rem;color:var(--mute);line-height:1.6;margin:.1rem 0 1rem}
 .rank-legend b{color:var(--ink);font-weight:700}
 
