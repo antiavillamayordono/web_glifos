@@ -50,21 +50,24 @@
     var a={user:user,hits:0,misses:0,stars:0,contests:0,best:null,gold:0,silver:0,bronze:0,editions:[]};
     var finished=0;
     DATA.forEach(function(e){
-      // Los logros del perfil solo cuentan ediciones ya terminadas (en el histórico).
-      // La edición en curso (solo en la clasificación) no suma hasta que acabe.
-      if(isActiveEd(e))return;
-      finished++;
+      var active=isActiveEd(e);
+      if(!active)finished++;
       var p=e.participants.filter(function(x){return norm(x.user)===key;})[0]; if(!p)return;
       var h=hits(p,e),m=misses(p,e),s=starsOf(p,e);
+      // Aciertos, fallos, intentos y estrellas SÍ cuentan la edición en curso: se actualizan a diario.
       a.hits+=h;a.misses+=m;a.stars+=s;a.contests++;
-      if(a.best===null||p.pos<a.best)a.best=p.pos;
-      if(p.pos===1)a.gold++;else if(p.pos===2)a.silver++;else if(p.pos===3)a.bronze++;
-      a.editions.push({year:e.year,category:e.category,title:editionTitle(e),pos:p.pos,hits:h,stars:s});
+      // Medallero, mejor posición y Top 5/10 solo cuentan ediciones ya terminadas:
+      // las posiciones de la edición en curso son provisionales hasta que acabe.
+      if(!active){
+        if(a.best===null||p.pos<a.best)a.best=p.pos;
+        if(p.pos===1)a.gold++;else if(p.pos===2)a.silver++;else if(p.pos===3)a.bronze++;
+      }
+      a.editions.push({year:e.year,category:e.category,title:editionTitle(e),pos:p.pos,hits:h,stars:s,active:active});
     });
     a.editions.sort(function(x,y){return (y.year+SRANK[y.category]/10)-(x.year+SRANK[x.category]/10);});
     a.loyalty = finished? a.contests/finished : 0;
-    a.top5 = a.editions.filter(function(x){return x.pos<=5;}).length;
-    a.top10 = a.editions.filter(function(x){return x.pos<=10;}).length;
+    a.top5 = a.editions.filter(function(x){return !x.active && x.pos<=5;}).length;
+    a.top10 = a.editions.filter(function(x){return !x.active && x.pos<=10;}).length;
     a.media = a.contests? a.hits/a.contests : 0;
     a.como = comodinesOf(user);
     return a;
@@ -177,7 +180,7 @@
     var list=$("[data-p-editions]",m);
     if(a.editions.length){
       list.innerHTML='<div class="edrow edrow--head"><span>'+t("pm.edCol1")+'</span><span>'+t("pm.edCol2")+'</span><span>⭐</span></div>'+
-        a.editions.map(function(ed){var md=ed.pos===1?" 🥇":ed.pos===2?" 🥈":ed.pos===3?" 🥉":"";return '<div class="edrow"><span>'+esc(ed.title)+'</span><span class="mono">'+ed.pos+'º'+md+' · '+ed.hits+' ✓</span><span class="mono star-col">'+(ed.stars?ed.stars+"⭐":"")+'</span></div>';}).join("");
+        a.editions.map(function(ed){var md=ed.active?' <span class="edrow-live">'+t("js.inPlay")+'</span>':(ed.pos===1?" 🥇":ed.pos===2?" 🥈":ed.pos===3?" 🥉":"");return '<div class="edrow"><span>'+esc(ed.title)+'</span><span class="mono">'+ed.pos+'º'+md+' · '+ed.hits+' ✓</span><span class="mono star-col">'+(ed.stars?ed.stars+"⭐":"")+'</span></div>';}).join("");
     } else {
       list.innerHTML='<p class="muted" style="font-size:.85rem">'+t("pm.noEditions")+'</p>';
     }
