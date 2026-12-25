@@ -47,7 +47,7 @@
   /* aggregate participant across ALL editions */
   function profileOf(user){
     var key=norm(user);
-    var a={user:user,hits:0,misses:0,stars:0,contests:0,best:null,gold:0,silver:0,bronze:0,editions:[]};
+    var a={user:user,hits:0,misses:0,stars:0,contests:0,best:null,gold:0,silver:0,bronze:0,editions:[],usados:{do:0,pista:0,avance:0}};
     var finished=0;
     DATA.forEach(function(e){
       var active=isActiveEd(e);
@@ -56,6 +56,7 @@
       var h=hits(p,e),m=misses(p,e),s=starsOf(p,e);
       // Aciertos, fallos, intentos y estrellas SÍ cuentan la edición en curso: se actualizan a diario.
       a.hits+=h;a.misses+=m;a.stars+=s;a.contests++;
+      p.cells.forEach(function(cc){if(cc.c&&a.usados[cc.c]!=null)a.usados[cc.c]++;});
       // Medallero, mejor posición y Top 5/10 solo cuentan ediciones ya terminadas:
       // las posiciones de la edición en curso son provisionales hasta que acabe.
       if(!active){
@@ -177,6 +178,11 @@
       if(a.como){cm.innerHTML=comodinChip("do",a.como.do)+comodinChip("pista",a.como.pista)+comodinChip("avance",a.como.avance);cw.style.display="";}
       else{cw.style.display="none";}
     }
+    var uw=$("[data-p-usados-wrap]",m),um=$("[data-p-usados]",m);
+    if(uw&&um){var u=a.usados,tot=u.do+u.pista+u.avance;
+      if(tot>0){um.innerHTML=["do","pista","avance"].filter(function(k){return u[k]>0;}).map(function(k){return '<span class="como-use como-use--'+k+'" title="'+esc(t("como."+k))+'">'+COMO_ICON[k]+'<b>×'+u[k]+'</b></span>';}).join("");uw.style.display="";}
+      else{uw.style.display="none";}
+    }
     var list=$("[data-p-editions]",m);
     if(a.editions.length){
       list.innerHTML='<div class="edrow edrow--head"><span>'+t("pm.edCol1")+'</span><span>'+t("pm.edCol2")+'</span><span>⭐</span></div>'+
@@ -205,7 +211,7 @@
       var st=starsOf(p,e),sh=st?'<span class="stars">'+Array(Math.min(st,5)+1).join("★")+'</span>':'';
       body+='<tr data-user="'+esc(norm(p.user))+'"><th class="name" data-open-user="'+esc(p.user)+'"><span class="pos">'+p.pos+'º</span>'+esc(p.user)+sh+'</th>';
       body+='<td class="ac">'+hits(p,e)+'</td>';
-      p.cells.forEach(function(c,i){var bis=e.glyphs[i].bisOf!=null;var wk=(i%5===0?"wk":"")+(bis?" bis":"");if(c.f)body+='<td class="'+wk+'"><div class="cell star"><span>★</span></div></td>';else{var k={h:"hit",m:"miss",n:"none"}[c.s];body+='<td class="'+wk+'"><div class="cell '+k+'"></div></td>';}});
+      p.cells.forEach(function(c,i){var bis=e.glyphs[i].bisOf!=null;var wk=(i%5===0?"wk":"")+(bis?" bis":"");var mk=c.c?'<i class="como-mk como-mk--'+c.c+'" title="'+esc(t("como."+c.c))+'"></i>':'';if(c.f)body+='<td class="'+wk+'"><div class="cell star">'+mk+'<span>★</span></div></td>';else{var k={h:"hit",m:"miss",n:"none"}[c.s];body+='<td class="'+wk+'"><div class="cell '+k+'">'+mk+'</div></td>';}});
       body+='</tr>';
     });
     body+='</tbody>';

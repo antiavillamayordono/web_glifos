@@ -187,7 +187,13 @@ html:not(.is-ready) .reveal{opacity:1!important;transform:none!important}
 .q td{border-bottom:1px solid #e8e0cc;height:30px}
 .q td.ac{font-family:var(--mono);font-weight:700;border-left:2px solid var(--ink);border-right:2px solid var(--ink);min-width:66px}
 .q td.wk{border-left:3px solid var(--ink)}
-.cell{width:20px;height:20px;border-radius:5px;margin:0 auto;border:1.5px solid rgba(32,48,31,.22);display:grid;place-items:center}
+.cell{width:20px;height:20px;border-radius:5px;margin:0 auto;border:1.5px solid rgba(32,48,31,.22);display:grid;place-items:center;position:relative}
+.como-mk{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;z-index:2}
+.como-mk--do{background:var(--teal)}.como-mk--pista{background:var(--coral)}.como-mk--avance{background:var(--mustard)}
+.como-used{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.como-use{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .55rem;border-radius:999px;font-size:.8rem;color:#fff}
+.como-use svg{width:15px;height:15px}
+.como-use--do{background:var(--teal)}.como-use--pista{background:var(--coral)}.como-use--avance{background:var(--mustard);color:var(--ink)}
 .cell.hit{background:var(--green);border-color:var(--green)}.cell.miss{background:var(--coral);border-color:var(--coral)}.cell.none{background:var(--bg2)}
 .cell.star{background:var(--green);border-color:var(--mustard);box-shadow:0 0 0 2px var(--mustard) inset}
 .cell.star span{color:#fff;font-size:.68rem}
