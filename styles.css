@@ -167,6 +167,9 @@ html:not(.is-ready) .reveal{opacity:1!important;transform:none!important}
 .legend b{display:inline-flex;align-items:center;gap:.4rem;font-weight:400}
 .dot{width:15px;height:15px;border-radius:5px;border:1.5px solid var(--ink);display:inline-block}
 .dot.hit{background:var(--green)}.dot.miss{background:var(--coral)}.dot.none{background:var(--bg2)}.dot.star{background:var(--green);box-shadow:0 0 0 2px var(--mustard) inset}
+.dot.como{background:var(--bg2);position:relative;overflow:visible}
+.dot.como::after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.dot.como-do::after{background:var(--teal)}.dot.como-pista::after{background:var(--coral)}.dot.como-avance::after{background:var(--mustard)}
 
 .qwrap{overflow-x:auto;border:2.5px solid var(--ink);border-radius:16px;background:var(--paper);-webkit-overflow-scrolling:touch}
 .q{border-collapse:separate;border-spacing:0;width:100%;font-size:.82rem}
