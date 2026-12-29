@@ -322,10 +322,14 @@
       estrellas:function(a,b){return b.stars-a.stars||b.hits-a.hits;},
       top5:function(a,b){return b.top5-a.top5||b.hits-a.hits;},
       top10:function(a,b){return b.top10-a.top10||b.hits-a.hits;},
-      medallero:function(a,b){return b.gold-a.gold||b.silver-a.silver||b.bronze-a.bronze||b.hits-a.hits;}
+      medallero:function(a,b){return b.gold-a.gold||b.silver-a.silver||b.bronze-a.bronze||b.hits-a.hits;},
+      comodines:function(a,b){return comoTotal(b)-comoTotal(a)||b.hits-a.hits;}
     };
     return arr.slice().sort(cmp[key]||cmp.aciertos);
   }
+  function comoTotal(a){var c=a.como;return c?(c.do+c.pista+c.avance):0;}
+  function comodinesTally(a){var c=a.como;if(!c||(c.do+c.pista+c.avance)===0)return '<span class="dash">–</span>';
+    return '<span class="como-tally">'+["do","pista","avance"].filter(function(k){return c[k]>0;}).map(function(k){return '<span class="ct ct--'+k+'" title="'+esc(t("como."+k))+'">'+COMO_ICON[k]+'<b>'+c[k]+'</b></span>';}).join("")+'</span>';}
   function initConcursantes(){
     var host=$("[data-concursantes]");if(!host)return;
     var mount=$("[data-rank-mount]"),search=$("[data-rank-search]"),count=$("[data-rank-count]");
@@ -343,7 +347,8 @@
         th("media",t("rk.cMedia"))+
         th("estrellas","⭐")+
         th("top5",t("rk.top5"))+
-        th("top10",t("rk.top10"))+'</tr></thead>';
+        th("top10",t("rk.top10"))+
+        th("comodines",t("rk.cComodines"))+'</tr></thead>';
       var body='<tbody>';
       arr.forEach(function(a,i){
         body+='<tr data-user="'+esc(norm(a.user))+'"><td class="rk">'+(i+1)+'</td>'+
@@ -354,7 +359,8 @@
           '<td'+col("media")+'>'+(a.contests?a.media.toFixed(1):"–")+'</td>'+
           '<td'+col("estrellas")+' class="star-cell'+(state.key==="estrellas"?" is-sorted":"")+'">'+(a.stars?a.stars+"★":"–")+'</td>'+
           '<td'+col("top5")+'>'+(a.top5?a.top5:'<span class="dash">–</span>')+'</td>'+
-          '<td'+col("top10")+'>'+(a.top10?a.top10:'<span class="dash">–</span>')+'</td></tr>';
+          '<td'+col("top10")+'>'+(a.top10?a.top10:'<span class="dash">–</span>')+'</td>'+
+          '<td'+col("comodines")+' class="como-cell'+(state.key==="comodines"?" is-sorted":"")+'">'+comodinesTally(a)+'</td></tr>';
       });
       body+='</tbody>';
       mount.innerHTML='<p class="q-hint">'+t("js.scrollHint2")+'</p><div class="qwrap"><table class="q rank">'+head+body+'</table></div>';
