@@ -9,6 +9,7 @@
   // Formato:  comodines: [ { user:"nombre", do:1, pista:2, avance:3 }, ... ]
   //   do = Doble oportunidad (máx 1) · pista = Pista (máx 3) · avance = Avance (máx 5)
   var COMO = (window.__GLIFOS_DATA__ && window.__GLIFOS_DATA__.comodines) || [];
+  var COMO_USADOS = (window.__GLIFOS_DATA__ && window.__GLIFOS_DATA__.comodinesUsados) || [];
   var COMO_MAX = { do:1, pista:3, avance:5 };
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -47,7 +48,7 @@
   /* aggregate participant across ALL editions */
   function profileOf(user){
     var key=norm(user);
-    var a={user:user,hits:0,misses:0,stars:0,contests:0,best:null,gold:0,silver:0,bronze:0,editions:[],usados:{do:0,pista:0,avance:0}};
+    var a={user:user,hits:0,misses:0,stars:0,contests:0,best:null,gold:0,silver:0,bronze:0,editions:[],usados:comodinesUsadosOf(user)};
     var finished=0;
     DATA.forEach(function(e){
       var active=isActiveEd(e);
@@ -56,7 +57,6 @@
       var h=hits(p,e),m=misses(p,e),s=starsOf(p,e);
       // Aciertos, fallos, intentos y estrellas SÍ cuentan la edición en curso: se actualizan a diario.
       a.hits+=h;a.misses+=m;a.stars+=s;a.contests++;
-      p.cells.forEach(function(cc){if(cc.c&&a.usados[cc.c]!=null)a.usados[cc.c]++;});
       // Medallero, mejor posición y Top 5/10 solo cuentan ediciones ya terminadas:
       // las posiciones de la edición en curso son provisionales hasta que acabe.
       if(!active){
@@ -78,6 +78,8 @@
   function comodinesMap(){var m={};COMO.forEach(function(c){m[norm(c.user)]={user:c.user,do:c.do||0,pista:c.pista||0,avance:c.avance||0};});return m;}
   var _comoMap=null;
   function comodinesOf(user){if(_comoMap===null)_comoMap=comodinesMap();return _comoMap[norm(user)]||null;}
+  var _usadosMap=null;
+  function comodinesUsadosOf(user){if(_usadosMap===null){_usadosMap={};COMO_USADOS.forEach(function(c){_usadosMap[norm(c.user)]={do:c.do||0,pista:c.pista||0,avance:c.avance||0};});}return _usadosMap[norm(user)]||{do:0,pista:0,avance:0};}
 
   /* Todos los concursantes conocidos: de todas las ediciones + los que solo tienen comodines. */
   function allProfiles(){
